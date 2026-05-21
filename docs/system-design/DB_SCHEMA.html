@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Education Platform - Database Schema</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 40px;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        .stat-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+        }
+        .stat-label {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            overflow-x: auto;
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 30px 0;
+        }
+        .legend {
+            background: #f0f0f0;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 30px 0;
+        }
+        .legend h3 {
+            margin-bottom: 15px;
+            color: #333;
+        }
+        .legend-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .legend-badge {
+            padding: 4px 8px;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 0.85em;
+            font-weight: 500;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background: #f5f5f5;
+            font-weight: 600;
+            color: #333;
+        }
+        tr:hover {
+            background: #f9f9f9;
+        }
+        .type-badge {
+            display: inline-block;
+            padding: 4px 8px;
+            background: #e3f2fd;
+            color: #1976d2;
+            border-radius: 4px;
+            font-size: 0.85em;
+            font-weight: 500;
+        }
+        footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            text-align: center;
+            color: #666;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🗄️ Education Platform</h1>
+        <p class="subtitle">Database Schema Diagram</p>
+        
+        <div class="stats">
+            <div class="stat-box">
+                <div class="stat-number">15</div>
+                <div class="stat-label">Tables</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">50+</div>
+                <div class="stat-label">Columns</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">20+</div>
+                <div class="stat-label">Relationships</div>
+            </div>
+        </div>
+
+        <div class="legend">
+            <h3>📋 Legend</h3>
+            <div class="legend-items">
+                <div class="legend-item">
+                    <span class="legend-badge">PK</span>
+                    <span>Primary Key</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-badge">FK</span>
+                    <span>Foreign Key</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-badge">NOT NULL</span>
+                    <span>Required Field</span>
+                </div>
+            </div>
+        </div>
+
+        <h2 style="margin: 30px 0 20px 0;">ER Diagram</h2>
+        <div class="mermaid">
+erDiagram
+    USER {
+        UUID id PK
+        VARCHAR(255) email PK
+        VARCHAR hashed_password
+        VARCHAR(255) full_name
+        VARCHAR(7) role
+        BOOLEAN is_active
+        BOOLEAN is_superuser
+        TIMESTAMP created_at
+    }
+    
+    PROGRAM {
+        UUID id PK
+        VARCHAR(255) title
+        VARCHAR(255) description
+        VARCHAR(9) status
+        UUID created_by_id FK
+        UUID recommended_next_program_id FK
+        TIMESTAMP created_at
+    }
+    
+    MODULE {
+        UUID id PK
+        VARCHAR(255) title
+        VARCHAR(255) description
+        UUID program_id FK
+        INTEGER position
+        VARCHAR(50) module_type
+        TEXT content
+        TIMESTAMP created_at
+    }
+    
+    GROUP {
+        UUID id PK
+        VARCHAR(255) name
+        VARCHAR(255) description
+        UUID program_id FK
+        UUID teacher_id FK
+        VARCHAR(8) status
+        TIMESTAMP start_date
+        TIMESTAMP end_date
+        TIMESTAMP created_at
+    }
+    
+    ENROLLMENT {
+        UUID id PK
+        UUID student_id FK
+        UUID group_id FK
+        VARCHAR(9) status
+        TIMESTAMP created_at
+    }
+    
+    PROGRESS {
+        UUID id PK
+        UUID student_id FK
+        UUID module_id FK
+        VARCHAR(11) status
+        DOUBLE PRECISION score
+        TIMESTAMP completed_at
+        TIMESTAMP created_at
+    }
+    
+    LESSON {
+        UUID id PK
+        UUID group_id FK
+        UUID module_id FK
+        VARCHAR(255) title
+        TEXT description
+        TIMESTAMP scheduled_at
+        INTEGER duration_minutes
+        VARCHAR(255) location
+    }
+    
+    ACHIEVEMENT {
+        UUID id PK
+        VARCHAR(255) title
+        VARCHAR(500) description
+        INTEGER points_required
+        VARCHAR(255) icon
+        TIMESTAMP created_at
+    }
+    
+    USER_ACHIEVEMENT {
+        UUID id PK
+        UUID user_id FK
+        UUID achievement_id FK
+        TIMESTAMP awarded_at
+    }
+    
+    USER_POINTS {
+        UUID id PK
+        UUID user_id FK
+        INTEGER points
+        TIMESTAMP updated_at
+    }
+    
+    ADMISSION_REQUEST {
+        UUID id PK
+        VARCHAR(255) full_name
+        VARCHAR email
+        VARCHAR(20) phone_number
+        VARCHAR(255) program_interest
+        UUID assigned_to_id FK
+        VARCHAR(12) status
+        TIMESTAMP created_at
+    }
+    
+    USER ||--o{ PROGRAM : creates
+    USER ||--o{ GROUP : teaches
+    USER ||--o{ ENROLLMENT : enrolls
+    USER ||--o{ PROGRESS : tracks
+    USER ||--o{ ACHIEVEMENT : earns
+    USER ||--o{ USER_POINTS : accumulates
+    USER ||--o{ ADMISSION_REQUEST : assigned_to
+    
+    PROGRAM ||--o{ MODULE : contains
+    PROGRAM ||--o{ GROUP : has
+    
+    MODULE ||--o{ PROGRESS : measures
+    MODULE ||--o{ LESSON : teaches
+    
+    GROUP ||--o{ ENROLLMENT : includes
+    GROUP ||--o{ LESSON : schedules
+    
+    ACHIEVEMENT ||--o{ USER_ACHIEVEMENT : awards
+        </div>
+
+        <h2 style="margin: 30px 0 20px 0;">📊 Core Tables</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Table</th>
+                    <th>Purpose</th>
+                    <th>Key Columns</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>USER</strong></td>
+                    <td>System users (admin, teacher, student)</td>
+                    <td><span class="type-badge">email</span> <span class="type-badge">role</span> <span class="type-badge">is_active</span></td>
+                </tr>
+                <tr>
+                    <td><strong>PROGRAM</strong></td>
+                    <td>Educational programs/courses</td>
+                    <td><span class="type-badge">title</span> <span class="type-badge">status</span> <span class="type-badge">created_by_id</span></td>
+                </tr>
+                <tr>
+                    <td><strong>MODULE</strong></td>
+                    <td>Program modules/lessons units</td>
+                    <td><span class="type-badge">title</span> <span class="type-badge">position</span> <span class="type-badge">module_type</span></td>
+                </tr>
+                <tr>
+                    <td><strong>GROUP</strong></td>
+                    <td>Student groups for programs</td>
+                    <td><span class="type-badge">name</span> <span class="type-badge">teacher_id</span> <span class="type-badge">status</span></td>
+                </tr>
+                <tr>
+                    <td><strong>ENROLLMENT</strong></td>
+                    <td>Student enrollment in groups</td>
+                    <td><span class="type-badge">student_id</span> <span class="type-badge">group_id</span> <span class="type-badge">status</span></td>
+                </tr>
+                <tr>
+                    <td><strong>PROGRESS</strong></td>
+                    <td>Student progress per module</td>
+                    <td><span class="type-badge">student_id</span> <span class="type-badge">module_id</span> <span class="type-badge">status</span> <span class="type-badge">score</span></td>
+                </tr>
+                <tr>
+                    <td><strong>LESSON</strong></td>
+                    <td>Individual lessons/classes</td>
+                    <td><span class="type-badge">title</span> <span class="type-badge">scheduled_at</span> <span class="type-badge">duration_minutes</span></td>
+                </tr>
+                <tr>
+                    <td><strong>ACHIEVEMENT</strong></td>
+                    <td>Badges and achievements</td>
+                    <td><span class="type-badge">title</span> <span class="type-badge">points_required</span> <span class="type-badge">icon</span></td>
+                </tr>
+                <tr>
+                    <td><strong>ADMISSION_REQUEST</strong></td>
+                    <td>User registration requests</td>
+                    <td><span class="type-badge">email</span> <span class="type-badge">phone_number</span> <span class="type-badge">status</span></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <footer>
+            <p>Generated automatically from database schema | Last updated: 2026-05-19</p>
+        </footer>
+    </div>
+
+    <script>
+        mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose' });
+    </script>
+</body>
+</html>

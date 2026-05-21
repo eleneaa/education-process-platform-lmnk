@@ -1,0 +1,153 @@
+erDiagram
+    achievement {
+        VARCHAR title NOT NULL
+        VARCHAR description
+        INTEGER points_required NOT NULL
+        VARCHAR icon
+        UUID id PK
+        TIMESTAMP created_at
+    }
+    admissionrequest {
+        VARCHAR full_name NOT NULL
+        VARCHAR email
+        VARCHAR phone_number NOT NULL
+        VARCHAR program_interest
+        VARCHAR comment
+        VARCHAR source NOT NULL
+        UUID id PK
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+        VARCHAR status NOT NULL
+        UUID assigned_to_id
+        BOOLEAN is_for_child NOT NULL
+        VARCHAR child_name
+        VARCHAR guardian_name
+        VARCHAR guardian_phone
+    }
+    attendance {
+        UUID id PK
+        UUID lesson_id NOT NULL
+        UUID student_id NOT NULL
+        VARCHAR status NOT NULL
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+    }
+    enrollment {
+        VARCHAR status NOT NULL
+        UUID id PK
+        TIMESTAMP created_at
+        UUID student_id NOT NULL
+        UUID group_id NOT NULL
+    }
+    group {
+        VARCHAR name NOT NULL
+        VARCHAR description
+        UUID id PK
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+        TIMESTAMP start_date
+        TIMESTAMP end_date
+        UUID program_id NOT NULL
+        UUID teacher_id
+        VARCHAR status NOT NULL
+    }
+    lesson {
+        VARCHAR title NOT NULL
+        TEXT description
+        TIMESTAMP scheduled_at NOT NULL
+        INTEGER duration_minutes NOT NULL
+        VARCHAR location
+        UUID id PK
+        TIMESTAMP created_at
+        UUID group_id NOT NULL
+        UUID series_id
+        UUID module_id
+    }
+    module {
+        VARCHAR title NOT NULL
+        VARCHAR description
+        INTEGER position
+        UUID id PK
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+        UUID program_id NOT NULL
+        VARCHAR module_type NOT NULL
+        TEXT content
+    }
+    program {
+        VARCHAR title NOT NULL
+        VARCHAR description
+        UUID id PK
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+        VARCHAR status NOT NULL
+        UUID created_by_id
+        UUID recommended_next_program_id
+    }
+    program_teacher {
+        UUID program_id PK
+        UUID teacher_id PK
+    }
+    progress {
+        UUID id PK
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+        UUID student_id NOT NULL
+        UUID module_id NOT NULL
+        VARCHAR status NOT NULL
+        DOUBLE PRECISION score
+        TIMESTAMP completed_at
+    }
+    teacherrecommendation {
+        UUID student_id NOT NULL
+        UUID teacher_id NOT NULL
+        UUID program_id NOT NULL
+        VARCHAR comment
+        UUID id PK
+        TIMESTAMP created_at
+    }
+    user {
+        VARCHAR email NOT NULL
+        BOOLEAN is_active NOT NULL
+        BOOLEAN is_superuser NOT NULL
+        VARCHAR full_name
+        UUID id PK
+        VARCHAR hashed_password NOT NULL
+        TIMESTAMP created_at
+        VARCHAR role NOT NULL
+        BIGINT telegram_chat_id
+    }
+    userachievement {
+        UUID user_id NOT NULL
+        UUID achievement_id NOT NULL
+        UUID id PK
+        TIMESTAMP awarded_at
+    }
+    userpoints {
+        INTEGER points NOT NULL
+        UUID id PK
+        UUID user_id NOT NULL
+        TIMESTAMP updated_at
+    }
+    user ||--o{ admissionrequest : ""
+    lesson ||--o{ attendance : ""
+    user ||--o{ attendance : ""
+    group ||--o{ enrollment : ""
+    user ||--o{ enrollment : ""
+    user ||--o{ group : ""
+    program ||--o{ group : ""
+    module ||--o{ lesson : ""
+    group ||--o{ lesson : ""
+    program ||--o{ module : ""
+    program ||--o{ program : ""
+    user ||--o{ program : ""
+    program ||--o{ program_teacher : ""
+    user ||--o{ program_teacher : ""
+    user ||--o{ progress : ""
+    module ||--o{ progress : ""
+    user ||--o{ teacherrecommendation : ""
+    program ||--o{ teacherrecommendation : ""
+    user ||--o{ teacherrecommendation : ""
+    user ||--o{ userachievement : ""
+    achievement ||--o{ userachievement : ""
+    user ||--o{ userpoints : ""

@@ -1,0 +1,36 @@
+graph TB
+    achievement["<b>ACHIEVEMENT</b><br/>id "]
+    admissionrequest["<b>ADMISSIONREQUEST</b><br/>id assigned_to_id "]
+    attendance["<b>ATTENDANCE</b><br/>id lesson_id student_id "]
+    enrollment["<b>ENROLLMENT</b><br/>id student_id group_id "]
+    group["<b>GROUP</b><br/>id program_id teacher_id "]
+    lesson["<b>LESSON</b><br/>id group_id module_id "]
+    module["<b>MODULE</b><br/>id program_id "]
+    program["<b>PROGRAM</b><br/>id created_by_id recommended_next_program_id "]
+    program_teacher["<b>PROGRAM_TEACHER</b><br/>program_id teacher_id "]
+    progress["<b>PROGRESS</b><br/>id student_id module_id "]
+    teacherrecommendation["<b>TEACHERRECOMMENDATION</b><br/>student_id teacher_id program_id id "]
+    user["<b>USER</b><br/>id "]
+    userachievement["<b>USERACHIEVEMENT</b><br/>user_id achievement_id id "]
+    userpoints["<b>USERPOINTS</b><br/>id user_id "]
+    user --> admissionrequest
+    lesson --> attendance
+    user --> attendance
+    group --> enrollment
+    user --> enrollment
+    program --> group
+    user --> group
+    module --> lesson
+    group --> lesson
+    program --> module
+    user --> program
+    program --> program
+    program --> program_teacher
+    user --> program_teacher
+    user --> progress
+    module --> progress
+    program --> teacherrecommendation
+    user --> teacherrecommendation
+    user --> userachievement
+    achievement --> userachievement
+    user --> userpoints

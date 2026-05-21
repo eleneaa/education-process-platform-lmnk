@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Education Platform - ER Diagram</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .diagram {
+            background: #f5f5f5;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 30px 0;
+            overflow-x: auto;
+            min-height: 700px;
+        }
+        .mermaid {
+            display: flex;
+            justify-content: center;
+        }
+        .info {
+            background: #e3f2fd;
+            border-left: 4px solid #2196F3;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🗄️ ER Diagram - Education Platform Database</h1>
+        <p style="color: #666; margin-bottom: 20px;">Entity Relationship Diagram (15 таблиц)</p>
+        
+        <div class="info">
+            <strong>ℹ️ ER Диаграмма:</strong> Показывает все таблицы с полями и связи между ними (1:1, 1:N, N:N)
+        </div>
+
+        <div class="diagram">
+            <div class="mermaid">
+erDiagram
+    USER ||--o{ PROGRAM : creates
+    USER ||--o{ GROUP : teaches
+    USER ||--o{ ENROLLMENT : "is"
+    USER ||--o{ PROGRESS : has
+    USER ||--o{ ACHIEVEMENT : earns
+    USER ||--o{ USERACHIEVEMENT : gets
+    USER ||--o{ USERPOINTS : accumulates
+    USER ||--o{ ADMISSION_REQUEST : "assigned_to"
+    USER ||--o{ ATTENDANCE : marks
+    USER ||--o{ TEACHERRECOMMENDATION : gives
+    USER ||--o{ PROGRAM_TEACHER : teaches
+    
+    PROGRAM ||--o{ MODULE : contains
+    PROGRAM ||--o{ GROUP : has
+    PROGRAM ||--o{ TEACHERRECOMMENDATION : "has_recommendations"
+    PROGRAM ||--o{ PROGRAM : "recommends_next"
+    
+    MODULE ||--o{ PROGRESS : "tracks"
+    MODULE ||--o{ LESSON : contains
+    
+    GROUP ||--o{ ENROLLMENT : includes
+    GROUP ||--o{ LESSON : "schedules"
+    
+    ENROLLMENT ||--|{ USER : student
+    ENROLLMENT ||--|{ GROUP : group
+    
+    PROGRESS ||--|{ USER : student
+    PROGRESS ||--|{ MODULE : module
+    
+    LESSON ||--o{ ATTENDANCE : has
+    
+    ACHIEVEMENT ||--o{ USERACHIEVEMENT : "awarded_via"
+    
+    USER {
+        UUID id PK
+        string email UK
+        string full_name
+        string hashed_password
+        string role
+        boolean is_active
+        boolean is_superuser
+        timestamp created_at
+    }
+    
+    PROGRAM {
+        UUID id PK
+        string title
+        string description
+        string status
+        UUID created_by_id FK
+        UUID recommended_next_program_id FK
+        timestamp created_at
+    }
+    
+    MODULE {
+        UUID id PK
+        string title
+        string description
+        UUID program_id FK
+        int position
+        string module_type
+        text content
+        timestamp created_at
+    }
+    
+    GROUP {
+        UUID id PK
+        string name
+        string description
+        UUID program_id FK
+        UUID teacher_id FK
+        string status
+        timestamp start_date
+        timestamp end_date
+        timestamp created_at
+    }
+    
+    ENROLLMENT {
+        UUID id PK
+        UUID student_id FK
+        UUID group_id FK
+        string status
+        timestamp created_at
+    }
+    
+    PROGRESS {
+        UUID id PK
+        UUID student_id FK
+        UUID module_id FK
+        string status
+        double score
+        timestamp completed_at
+        timestamp created_at
+    }
+    
+    LESSON {
+        UUID id PK
+        string title
+        text description
+        UUID group_id FK
+        UUID module_id FK
+        timestamp scheduled_at
+        int duration_minutes
+        string location
+        timestamp created_at
+    }
+    
+    ATTENDANCE {
+        UUID id PK
+        UUID lesson_id FK
+        UUID student_id FK
+        string status
+        timestamp created_at
+    }
+    
+    ACHIEVEMENT {
+        UUID id PK
+        string title
+        string description
+        int points_required
+        string icon
+        timestamp created_at
+    }
+    
+    USERACHIEVEMENT {
+        UUID id PK
+        UUID user_id FK
+        UUID achievement_id FK
+        timestamp awarded_at
+    }
+    
+    USERPOINTS {
+        UUID id PK
+        UUID user_id FK
+        int points
+        timestamp updated_at
+    }
+    
+    ADMISSION_REQUEST {
+        UUID id PK
+        string full_name
+        string email
+        string phone_number
+        string program_interest
+        string comment
+        string source
+        string status
+        UUID assigned_to_id FK
+        boolean is_for_child
+        string child_name
+        string guardian_name
+        string guardian_phone
+        timestamp created_at
+    }
+    
+    TEACHERRECOMMENDATION {
+        UUID id PK
+        UUID student_id FK
+        UUID teacher_id FK
+        UUID program_id FK
+        string comment
+        timestamp created_at
+    }
+    
+    PROGRAM_TEACHER {
+        UUID program_id PK_FK
+        UUID teacher_id PK_FK
+    }
+            </div>
+        </div>
+
+        <div style="margin-top: 40px; padding: 20px; background: #f9f9f9; border-radius: 8px;">
+            <h3>📋 Легенда</h3>
+            <ul style="list-style: none; padding: 0;">
+                <li><strong>PK</strong> - Primary Key (первичный ключ)</li>
+                <li><strong>FK</strong> - Foreign Key (внешний ключ)</li>
+                <li><strong>UK</strong> - Unique Key (уникальный ключ)</li>
+                <li><strong>||--o{</strong> - связь 1 к много (One to Many)</li>
+                <li><strong>||--|{</strong> - связь 1 к 1 (One to One)</li>
+                <li><strong>}o--o{</strong> - связь много к много (Many to Many)</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        mermaid.initialize({ 
+            startOnLoad: true,
+            theme: 'base',
+            securityLevel: 'loose'
+        });
+        mermaid.contentLoaded();
+    </script>
+</body>
+</html>

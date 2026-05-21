@@ -1,0 +1,156 @@
+erDiagram
+    ACHIEVEMENT {
+        VARCHAR(255) title "NOT NULL"
+        VARCHAR(500) description
+        INTEGER points_required "NOT NULL"
+        VARCHAR(255) icon
+        UUID id "PK, NOT NULL"
+        TIMESTAMP created_at
+    }
+    ADMISSIONREQUEST {
+        VARCHAR(255) full_name "NOT NULL"
+        VARCHAR email
+        VARCHAR(20) phone_number "NOT NULL"
+        VARCHAR(255) program_interest
+        VARCHAR(255) comment
+        VARCHAR(8) source "NOT NULL"
+        UUID id "PK, NOT NULL"
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+        VARCHAR(12) status "NOT NULL"
+        UUID assigned_to_id "FK"
+        BOOLEAN is_for_child "NOT NULL"
+        VARCHAR(255) child_name
+        VARCHAR(255) guardian_name
+        VARCHAR(20) guardian_phone
+    }
+    ALEMBIC_VERSION {
+        VARCHAR(32) version_num "PK, NOT NULL"
+    }
+    ATTENDANCE {
+        UUID id "PK, NOT NULL"
+        UUID lesson_id "NOT NULL, FK"
+        UUID student_id "NOT NULL, FK"
+        VARCHAR(50) status "NOT NULL"
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+    }
+    ENROLLMENT {
+        VARCHAR(9) status "NOT NULL"
+        UUID id "PK, NOT NULL"
+        TIMESTAMP created_at
+        UUID student_id "NOT NULL, FK"
+        UUID group_id "NOT NULL, FK"
+    }
+    GROUP {
+        VARCHAR(255) name "NOT NULL"
+        VARCHAR(255) description
+        UUID id "PK, NOT NULL"
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+        TIMESTAMP start_date
+        TIMESTAMP end_date
+        UUID program_id "NOT NULL, FK"
+        UUID teacher_id "FK"
+        VARCHAR(8) status "NOT NULL"
+    }
+    LESSON {
+        VARCHAR(255) title "NOT NULL"
+        TEXT description
+        TIMESTAMP scheduled_at "NOT NULL"
+        INTEGER duration_minutes "NOT NULL"
+        VARCHAR(255) location
+        UUID id "PK, NOT NULL"
+        TIMESTAMP created_at
+        UUID group_id "NOT NULL, FK"
+        UUID series_id
+        UUID module_id "FK"
+    }
+    MODULE {
+        VARCHAR(255) title "NOT NULL"
+        VARCHAR(255) description
+        INTEGER position
+        UUID id "PK, NOT NULL"
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+        UUID program_id "NOT NULL, FK"
+        VARCHAR(50) module_type "NOT NULL"
+        TEXT content
+    }
+    PROGRAM {
+        VARCHAR(255) title "NOT NULL"
+        VARCHAR(255) description
+        UUID id "PK, NOT NULL"
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+        VARCHAR(9) status "NOT NULL"
+        UUID created_by_id "FK"
+        UUID recommended_next_program_id "FK"
+    }
+    PROGRAM_TEACHER {
+        UUID program_id "PK, NOT NULL, FK"
+        UUID teacher_id "PK, NOT NULL, FK"
+    }
+    PROGRESS {
+        UUID id "PK, NOT NULL"
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+        UUID student_id "NOT NULL, FK"
+        UUID module_id "NOT NULL, FK"
+        VARCHAR(11) status "NOT NULL"
+        DOUBLE PRECISION score
+        TIMESTAMP completed_at
+    }
+    TEACHERRECOMMENDATION {
+        UUID student_id "NOT NULL, FK"
+        UUID teacher_id "NOT NULL, FK"
+        UUID program_id "NOT NULL, FK"
+        VARCHAR(500) comment
+        UUID id "PK, NOT NULL"
+        TIMESTAMP created_at
+    }
+    USER {
+        VARCHAR(255) email "NOT NULL"
+        BOOLEAN is_active "NOT NULL"
+        BOOLEAN is_superuser "NOT NULL"
+        VARCHAR(255) full_name
+        UUID id "PK, NOT NULL"
+        VARCHAR hashed_password "NOT NULL"
+        TIMESTAMP created_at
+        VARCHAR(7) role "NOT NULL"
+        BIGINT telegram_chat_id
+    }
+    USERACHIEVEMENT {
+        UUID user_id "NOT NULL, FK"
+        UUID achievement_id "NOT NULL, FK"
+        UUID id "PK, NOT NULL"
+        TIMESTAMP awarded_at
+    }
+    USERPOINTS {
+        INTEGER points "NOT NULL"
+        UUID id "PK, NOT NULL"
+        UUID user_id "NOT NULL, FK"
+        TIMESTAMP updated_at
+    }
+    USER ||--o{ ADMISSIONREQUEST : ""
+    LESSON ||--o{ ATTENDANCE : ""
+    USER ||--o{ ATTENDANCE : ""
+    GROUP ||--o{ ENROLLMENT : ""
+    USER ||--o{ ENROLLMENT : ""
+    PROGRAM ||--o{ GROUP : ""
+    USER ||--o{ GROUP : ""
+    GROUP ||--o{ LESSON : ""
+    MODULE ||--o{ LESSON : ""
+    PROGRAM ||--o{ MODULE : ""
+    PROGRAM ||--o{ PROGRAM : ""
+    USER ||--o{ PROGRAM : ""
+    PROGRAM ||--o{ PROGRAM_TEACHER : ""
+    USER ||--o{ PROGRAM_TEACHER : ""
+    MODULE ||--o{ PROGRESS : ""
+    USER ||--o{ PROGRESS : ""
+    USER ||--o{ TEACHERRECOMMENDATION : ""
+    USER ||--o{ TEACHERRECOMMENDATION : ""
+    PROGRAM ||--o{ TEACHERRECOMMENDATION : ""
+    USER ||--o{ USERACHIEVEMENT : ""
+    ACHIEVEMENT ||--o{ USERACHIEVEMENT : ""
+    USER ||--o{ USERPOINTS : ""

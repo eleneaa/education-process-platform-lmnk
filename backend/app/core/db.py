@@ -1,0 +1,32 @@
+from sqlmodel import Session, create_engine, select
+
+from app.crud import crud_user
+from app.core.config import settings
+from app.models import User, UserCreate
+from app import models  # noqa: F401 - Ensure all models are imported and registered
+
+engine = create_engine(str(settings.SQLALCHEMY_DATABASE_URI))
+
+
+# make sure all SQLModel models are imported (app.models) before initializing DB
+# otherwise, SQLModel might fail to initialize relationships properly
+# for more details: https://github.com/fastapi/full-stack-fastapi-template/issues/28
+
+
+def init_db(session: Session) -> None:
+    # Tables should be created with Alembic migrations
+    # Don't create tables here if using migrations (avoid duplicate table errors)
+
+    # Only create superuser if not exists
+    user = session.exec(
+        select(User).where(User.email == settings.FIRST_SUPERUSER)
+    ).first()
+    if not user:
+        from app.models.enums import UserRole
+        user_in = UserCreate(
+            email=settings.FIRST_SUPERUSER,
+            password=settings.FIRST_SUPERUSER_PASSWORD,
+            is_superuser=True,
+            role=UserRole.ADMIN,
+        )
+        user = crud_user.create_user(session=session, user_create=user_in)

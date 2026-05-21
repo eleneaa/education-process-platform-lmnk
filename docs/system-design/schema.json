@@ -1,0 +1,713 @@
+{
+  "tables": {
+    "achievement": {
+      "columns": {
+        "title": {
+          "type": "VARCHAR(255)",
+          "nullable": false,
+          "primary_key": false
+        },
+        "description": {
+          "type": "VARCHAR(500)",
+          "nullable": true,
+          "primary_key": false
+        },
+        "points_required": {
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": false
+        },
+        "icon": {
+          "type": "VARCHAR(255)",
+          "nullable": true,
+          "primary_key": false
+        },
+        "id": {
+          "type": "UUID",
+          "nullable": false,
+          "primary_key": true
+        },
+        "created_at": {
+          "type": "TIMESTAMP",
+          "nullable": true,
+          "primary_key": false
+        }
+      }
+    },
+    "admissionrequest": {
+      "columns": {
+        "full_name": {
+          "type": "VARCHAR(255)",
+          "nullable": false,
+          "primary_key": false
+        },
+        "email": {
+          "type": "VARCHAR",
+          "nullable": true,
+          "primary_key": false
+        },
+        "phone_number": {
+          "type": "VARCHAR(20)",
+          "nullable": false,
+          "primary_key": false
+        },
+        "program_interest": {
+          "type": "VARCHAR(255)",
+          "nullable": true,
+          "primary_key": false
+        },
+        "comment": {
+          "type": "VARCHAR(255)",
+          "nullable": true,
+          "primary_key": false
+        },
+        "source": {
+          "type": "VARCHAR(8)",
+          "nullable": false,
+          "primary_key": false
+        },
+        "id": {
+          "type": "UUID",
+          "nullable": false,
+          "primary_key": true
+        },
+        "created_at": {
+          "type": "TIMESTAMP",
+          "nullable": true,
+          "primary_key": false
+        },
+        "updated_at": {
+          "type": "TIMESTAMP",
+          "nullable": true,
+          "primary_key": false
+        },
+        "status": {
+          "type": "VARCHAR(12)",
+          "nullable": false,
+          "primary_key": false
+        },
+        "assigned_to_id": {
+          "type": "UUID",
+          "nullable": true,
+          "primary_key": false
+        },
+        "is_for_child": {
+          "type": "BOOLEAN",
+          "nullable": false,
+          "primary_key": false
+        },
+        "child_name": {
+          "type": "VARCHAR(255)",
+          "nullable": true,
+          "primary_key": false
+        },
+        "guardian_name": {
+          "type": "VARCHAR(255)",
+          "nullable": true,
+          "primary_key": false
+        },
+        "guardian_phone": {
+          "type": "VARCHAR(20)",
+          "nullable": true,
+          "primary_key": false
+        }
+      }
+    },
+    "alembic_version": {
+      "columns": {
+        "version_num": {
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "primary_key": true
+        }
+      }
+    },
+    "attendance": {
+      "columns": {
+        "id": {
+          "type": "UUID",
+          "nullable": false,
+          "primary_key": true
+        },
+        "lesson_id": {
+          "type": "UUID",
+          "nullable": false,
+          "primary_key": false
+        },
+        "student_id": {
+          "type": "UUID",
+          "nullable": false,
+          "primary_key": false
+        },
+        "status": {
+          "type": "VARCHAR(50)",
+          "nullable": false,
+          "primary_key": false
+        },
+        "created_at": {
+          "type": "TIMESTAMP",
+          "nullable": true,
+          "primary_key": false
+        },
+        "updated_at": {
+          "type": "TIMESTAMP",
+          "nullable": true,
+          "primary_key": false
+        }
+      }
+    },
+    "enrollment": {
+      "columns": {
+        "status": {
+          "type": "VARCHAR(9)",
+          "nullable": false,
+          "primary_key": false
+        },
+        "id": {
+          "type": "UUID",
+          "nullable": false,
+          "primary_key": true
+        },
+        "created_at": {
+          "type": "TIMESTAMP",
+          "nullable": true,
+          "primary_key": false
+        },
+        "student_id": {
+          "type": "UUID",
+          "nullable": false,
+          "primary_key": false
+        },
+        "group_id": {
+          "type": "UUID",
+          "nullable": false,
+          "primary_key": false
+        }
+      }
+    },
+    "group": {
+      "columns": {
+        "name": {
+          "type": "VARCHAR(255)",
+          "nullable": false,
+          "primary_key": false
+        },
+        "description": {
+          "type": "VARCHAR(255)",
+          "nullable": true,
+          "primary_key": false
+        },
+        "id": {
+          "type": "UUID",
+          "nullable": false,
+          "primary_key": true
+        },
+        "created_at": {
+          "type": "TIMESTAMP",
+          "nullable": true,
+          "primary_key": false
+        },
+        "updated_at": {
+          "type": "TIMESTAMP",
+          "nullable": true,
+          "primary_key": false
+        },
+        "start_date": {
+          "type": "TIMESTAMP",
+          "nullable": true,
+          "primary_key": false
+        },
+        "end_date": {
+          "type": "TIMESTAMP",
+          "nullable": true,
+          "primary_key": false
+        },
+        "program_id": {
+          "type": "UUID",
+          "nullable": false,
+          "primary_key": false
+        },
+        "teacher_id": {
+          "type": "UUID",
+          "nullable": true,
+          "primary_key": false
+        },
+        "status": {
+          "type": "VARCHAR(8)",
+          "nullable": false,
+          "primary_key": false
+        }
+      }
+    },
+    "lesson": {
+      "columns": {
+        "title": {
+          "type": "VARCHAR(255)",
+          "nullable": false,
+          "primary_key": false
+        },
+        "description": {
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": false
+        },
+        "scheduled_at": {
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "primary_key": false
+        },
+        "duration_minutes": {
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": false
+        },
+        "location": {
+          "type": "VARCHAR(255)",
+          "nullable": true,
+          "primary_key": false
+        },
+        "id": {
+          "type": "UUID",
+          "nullable": false,
+          "primary_key": true
+        },
+        "created_at": {
+          "type": "TIMESTAMP",
+          "nullable": true,
+          "primary_key": false
+        },
+        "group_id": {
+          "type": "UUID",
+          "nullable": false,
+          "primary_key": false
+        },
+        "series_id": {
+          "type": "UUID",
+          "nullable": true,
+          "primary_key": false
+        },
+        "module_id": {
+          "type": "UUID",
+          "nullable": true,
+          "primary_key": false
+        }
+      }
+    },
+    "module": {
+      "columns": {
+        "title": {
+          "type": "VARCHAR(255)",
+          "nullable": false,
+          "primary_key": false
+        },
+        "description": {
+          "type": "VARCHAR(255)",
+          "nullable": true,
+          "primary_key": false
+        },
+        "position": {
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key": false
+        },
+        "id": {
+          "type": "UUID",
+          "nullable": false,
+          "primary_key": true
+        },
+        "created_at": {
+          "type": "TIMESTAMP",
+          "nullable": true,
+          "primary_key": false
+        },
+        "updated_at": {
+          "type": "TIMESTAMP",
+          "nullable": true,
+          "primary_key": false
+        },
+        "program_id": {
+          "type": "UUID",
+          "nullable": false,
+          "primary_key": false
+        },
+        "module_type": {
+          "type": "VARCHAR(50)",
+          "nullable": false,
+          "primary_key": false
+        },
+        "content": {
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key": false
+        }
+      }
+    },
+    "program": {
+      "columns": {
+        "title": {
+          "type": "VARCHAR(255)",
+          "nullable": false,
+          "primary_key": false
+        },
+        "description": {
+          "type": "VARCHAR(255)",
+          "nullable": true,
+          "primary_key": false
+        },
+        "id": {
+          "type": "UUID",
+          "nullable": false,
+          "primary_key": true
+        },
+        "created_at": {
+          "type": "TIMESTAMP",
+          "nullable": true,
+          "primary_key": false
+        },
+        "updated_at": {
+          "type": "TIMESTAMP",
+          "nullable": true,
+          "primary_key": false
+        },
+        "status": {
+          "type": "VARCHAR(9)",
+          "nullable": false,
+          "primary_key": false
+        },
+        "created_by_id": {
+          "type": "UUID",
+          "nullable": true,
+          "primary_key": false
+        },
+        "recommended_next_program_id": {
+          "type": "UUID",
+          "nullable": true,
+          "primary_key": false
+        }
+      }
+    },
+    "program_teacher": {
+      "columns": {
+        "program_id": {
+          "type": "UUID",
+          "nullable": false,
+          "primary_key": true
+        },
+        "teacher_id": {
+          "type": "UUID",
+          "nullable": false,
+          "primary_key": true
+        }
+      }
+    },
+    "progress": {
+      "columns": {
+        "id": {
+          "type": "UUID",
+          "nullable": false,
+          "primary_key": true
+        },
+        "created_at": {
+          "type": "TIMESTAMP",
+          "nullable": true,
+          "primary_key": false
+        },
+        "updated_at": {
+          "type": "TIMESTAMP",
+          "nullable": true,
+          "primary_key": false
+        },
+        "student_id": {
+          "type": "UUID",
+          "nullable": false,
+          "primary_key": false
+        },
+        "module_id": {
+          "type": "UUID",
+          "nullable": false,
+          "primary_key": false
+        },
+        "status": {
+          "type": "VARCHAR(11)",
+          "nullable": false,
+          "primary_key": false
+        },
+        "score": {
+          "type": "DOUBLE PRECISION",
+          "nullable": true,
+          "primary_key": false
+        },
+        "completed_at": {
+          "type": "TIMESTAMP",
+          "nullable": true,
+          "primary_key": false
+        }
+      }
+    },
+    "teacherrecommendation": {
+      "columns": {
+        "student_id": {
+          "type": "UUID",
+          "nullable": false,
+          "primary_key": false
+        },
+        "teacher_id": {
+          "type": "UUID",
+          "nullable": false,
+          "primary_key": false
+        },
+        "program_id": {
+          "type": "UUID",
+          "nullable": false,
+          "primary_key": false
+        },
+        "comment": {
+          "type": "VARCHAR(500)",
+          "nullable": true,
+          "primary_key": false
+        },
+        "id": {
+          "type": "UUID",
+          "nullable": false,
+          "primary_key": true
+        },
+        "created_at": {
+          "type": "TIMESTAMP",
+          "nullable": true,
+          "primary_key": false
+        }
+      }
+    },
+    "user": {
+      "columns": {
+        "email": {
+          "type": "VARCHAR(255)",
+          "nullable": false,
+          "primary_key": false
+        },
+        "is_active": {
+          "type": "BOOLEAN",
+          "nullable": false,
+          "primary_key": false
+        },
+        "is_superuser": {
+          "type": "BOOLEAN",
+          "nullable": false,
+          "primary_key": false
+        },
+        "full_name": {
+          "type": "VARCHAR(255)",
+          "nullable": true,
+          "primary_key": false
+        },
+        "id": {
+          "type": "UUID",
+          "nullable": false,
+          "primary_key": true
+        },
+        "hashed_password": {
+          "type": "VARCHAR",
+          "nullable": false,
+          "primary_key": false
+        },
+        "created_at": {
+          "type": "TIMESTAMP",
+          "nullable": true,
+          "primary_key": false
+        },
+        "role": {
+          "type": "VARCHAR(7)",
+          "nullable": false,
+          "primary_key": false
+        },
+        "telegram_chat_id": {
+          "type": "BIGINT",
+          "nullable": true,
+          "primary_key": false
+        }
+      }
+    },
+    "userachievement": {
+      "columns": {
+        "user_id": {
+          "type": "UUID",
+          "nullable": false,
+          "primary_key": false
+        },
+        "achievement_id": {
+          "type": "UUID",
+          "nullable": false,
+          "primary_key": false
+        },
+        "id": {
+          "type": "UUID",
+          "nullable": false,
+          "primary_key": true
+        },
+        "awarded_at": {
+          "type": "TIMESTAMP",
+          "nullable": true,
+          "primary_key": false
+        }
+      }
+    },
+    "userpoints": {
+      "columns": {
+        "points": {
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": false
+        },
+        "id": {
+          "type": "UUID",
+          "nullable": false,
+          "primary_key": true
+        },
+        "user_id": {
+          "type": "UUID",
+          "nullable": false,
+          "primary_key": false
+        },
+        "updated_at": {
+          "type": "TIMESTAMP",
+          "nullable": true,
+          "primary_key": false
+        }
+      }
+    }
+  },
+  "relationships": [
+    {
+      "from": "user",
+      "to": "admissionrequest",
+      "column": "user.id",
+      "foreign_key": "assigned_to_id"
+    },
+    {
+      "from": "user",
+      "to": "attendance",
+      "column": "user.id",
+      "foreign_key": "student_id"
+    },
+    {
+      "from": "lesson",
+      "to": "attendance",
+      "column": "lesson.id",
+      "foreign_key": "lesson_id"
+    },
+    {
+      "from": "user",
+      "to": "enrollment",
+      "column": "user.id",
+      "foreign_key": "student_id"
+    },
+    {
+      "from": "group",
+      "to": "enrollment",
+      "column": "group.id",
+      "foreign_key": "group_id"
+    },
+    {
+      "from": "program",
+      "to": "group",
+      "column": "program.id",
+      "foreign_key": "program_id"
+    },
+    {
+      "from": "user",
+      "to": "group",
+      "column": "user.id",
+      "foreign_key": "teacher_id"
+    },
+    {
+      "from": "group",
+      "to": "lesson",
+      "column": "group.id",
+      "foreign_key": "group_id"
+    },
+    {
+      "from": "module",
+      "to": "lesson",
+      "column": "module.id",
+      "foreign_key": "module_id"
+    },
+    {
+      "from": "program",
+      "to": "module",
+      "column": "program.id",
+      "foreign_key": "program_id"
+    },
+    {
+      "from": "user",
+      "to": "program",
+      "column": "user.id",
+      "foreign_key": "created_by_id"
+    },
+    {
+      "from": "program",
+      "to": "program",
+      "column": "program.id",
+      "foreign_key": "recommended_next_program_id"
+    },
+    {
+      "from": "program",
+      "to": "program_teacher",
+      "column": "program.id",
+      "foreign_key": "program_id"
+    },
+    {
+      "from": "user",
+      "to": "program_teacher",
+      "column": "user.id",
+      "foreign_key": "teacher_id"
+    },
+    {
+      "from": "module",
+      "to": "progress",
+      "column": "module.id",
+      "foreign_key": "module_id"
+    },
+    {
+      "from": "user",
+      "to": "progress",
+      "column": "user.id",
+      "foreign_key": "student_id"
+    },
+    {
+      "from": "program",
+      "to": "teacherrecommendation",
+      "column": "program.id",
+      "foreign_key": "program_id"
+    },
+    {
+      "from": "user",
+      "to": "teacherrecommendation",
+      "column": "user.id",
+      "foreign_key": "teacher_id"
+    },
+    {
+      "from": "user",
+      "to": "teacherrecommendation",
+      "column": "user.id",
+      "foreign_key": "student_id"
+    },
+    {
+      "from": "user",
+      "to": "userachievement",
+      "column": "user.id",
+      "foreign_key": "user_id"
+    },
+    {
+      "from": "achievement",
+      "to": "userachievement",
+      "column": "achievement.id",
+      "foreign_key": "achievement_id"
+    },
+    {
+      "from": "user",
+      "to": "userpoints",
+      "column": "user.id",
+      "foreign_key": "user_id"
+    }
+  ]
+}
